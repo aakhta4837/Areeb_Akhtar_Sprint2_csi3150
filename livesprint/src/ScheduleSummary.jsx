@@ -1,5 +1,3 @@
-
-
 function ScheduleSummary({ selectedCourses, onRemoveCourse }) {
   const totalCredits = selectedCourses.reduce(
     (total, course) => total + course.credits,
@@ -16,9 +14,9 @@ function ScheduleSummary({ selectedCourses, onRemoveCourse }) {
           <ul>
             {selectedCourses.map((course) => (
               <li key={course.id}>
-                <h2>{course.code}</h2>
+                <h2>{course.code} -</h2>
                 <h2>{course.title}</h2>
-                <h2>{course.credits}</h2>
+                <h2>{course.credits} credits</h2>
                 <button onClick={() => onRemoveCourse(course.id)}>
                   Remove
                 </button>
@@ -27,15 +25,12 @@ function ScheduleSummary({ selectedCourses, onRemoveCourse }) {
           </ul>
           <p>Total Credits: {totalCredits}</p>
           {totalCredits > 16 && (
-            <p>
-              Warning: Credit overload (exceeds 16 credits).
-            </p>
+            <p>Warning: Credit overload (exceeds 16 credits).</p>
           )}
         </div>
       )}
     </section>
   );
 }
-            
 
 export default ScheduleSummary;
